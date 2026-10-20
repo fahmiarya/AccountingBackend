@@ -1,0 +1,22 @@
+# Binaries
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Environment variables
+.env
+!.env.example
+
+# Test and coverage
+*.out
+*.test
+coverage/
+
+# IDE / Editor files
+.idea/
+.vscode/
+*.swp
+*.swo

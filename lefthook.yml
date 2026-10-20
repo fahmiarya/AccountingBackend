@@ -1,0 +1,26 @@
+# Lefthook configuration for AccountingGO
+# Documentation: https://github.com/evilmartians/lefthook
+
+pre-commit:
+  parallel: false
+  commands:
+    gofmt:
+      glob: "*.go"
+      run: sh -c 'files=$(gofmt -l "$@"); if [ -n "$files" ]; then echo "Unformatted Go code detected (run gofmt -w):"; echo "$files"; exit 1; fi' -- {staged_files}
+    golangci-lint:
+      run: golangci-lint run ./...
+
+commit-msg:
+  commands:
+    gitlint:
+      run: gitlint --msg-filename {1}
+
+pre-push:
+  parallel: false
+  commands:
+    govet:
+      files: git ls-files
+      run: go vet ./...
+    gotest:
+      files: git ls-files
+      run: go test ./...

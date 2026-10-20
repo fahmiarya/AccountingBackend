@@ -1,0 +1,61 @@
+# golangci-lint configuration
+# Documentation: https://golangci-lint.run/usage/configuration/
+
+run:
+  timeout: 5m
+  # fast: true runs linters that don't depend on compiler export data parsing,
+  # ensuring stable cross-version compatibility on Go 1.27+ and Windows.
+  fast: true
+
+linters:
+  disable-all: true
+  enable:
+    - gofmt
+    - revive
+    - misspell
+    - goconst
+    - gocyclo
+    - dupword
+    - whitespace
+    - predeclared
+
+linters-settings:
+  gofmt:
+    simplify: true
+  revive:
+    severity: warning
+    rules:
+      - name: blank-imports
+        disabled: false
+      - name: context-as-argument
+      - name: dot-imports
+      - name: error-return
+      - name: error-strings
+      - name: error-naming
+      - name: exported
+        disabled: true
+      - name: if-return
+      - name: increment-decrement
+      - name: var-naming
+        disabled: true
+      - name: var-declaration
+      - name: package-comments
+        disabled: true
+      - name: indent-error-flow
+      - name: superfluous-else
+      - name: unreachable-code
+  goconst:
+    min-len: 3
+    min-occurrences: 3
+  gocyclo:
+    min-complexity: 15
+  misspell:
+    locale: US
+  whitespace:
+    multi-if: false
+    multi-func: false
+
+issues:
+  exclude-use-default: false
+  max-issues-per-linter: 0
+  max-same-issues: 0

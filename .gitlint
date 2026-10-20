@@ -1,0 +1,27 @@
+# Gitlint configuration for Conventional Commits
+# Documentation: https://jorisroovers.github.io/gitlint/
+
+[general]
+# Ignore rules:
+# B6 (body-is-missing): Allow short single-line commit messages without body
+# T3 (title-trailing-punctuation): We also allow conventional commits without period
+ignore = body-is-missing,title-trailing-punctuation
+
+# Enable the Conventional Commits contrib rule
+contrib = contrib-title-conventional-commits
+
+[contrib-title-conventional-commits]
+# Allowed types for Conventional Commits
+types = feat,fix,docs,style,refactor,perf,test,build,ci,chore,revert
+
+[title-max-length]
+line-length = 72
+
+[title-min-length]
+min-length = 5
+
+[title-must-not-contain-word]
+words = WIP,wip
+
+[body-max-line-length]
+line-length = 100
